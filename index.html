@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harshith Anilkumar – Power BI Data Analyst</title>
+  <meta name="claude:search" content="Personal portfolio website of a Power BI data analyst. Visitors drag a What-If slider to see a gross margin model, browse experience, projects and skills, and open certificates in a gallery. Clean light layout with a dark navy panel and amber accents. Also called a resume site or CV page.">
+
+  <meta name="description" content="Power BI Data Analyst with FP&A reporting, KPI development and data modelling experience. M.Eng. Business Intelligence & Data Analytics student in Germany.">
+  <meta property="og:title" content="Harshith Anilkumar – Power BI Data Analyst">
+  <meta property="og:description" content="Dashboards, data models and KPI reporting that turn finance and marketing data into decisions.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.classList.add('js');
+    // Safety net: never leave the hero hidden if the main script is slow or fails
+    setTimeout(function () { document.documentElement.classList.add('loaded'); }, 2500);
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav__progress" id="progress" aria-hidden="true"></div>
+    <a class="nav__name" href="#top">Harshith Anilkumar</a>
+    <button class="nav__toggle" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav aria-label="Sections" id="menu">
+      <a href="#work">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero__text">
+        <h1>I turn finance and marketing data into Power BI reports people actually decide with.</h1>
+        <p class="hero__lede">Power BI Data Analyst with 1.5 years building FP&amp;A dashboards, data models and KPI reporting for international clients. Now studying for an M.Eng. in Business Intelligence &amp; Data Analytics in Emden, Germany.</p>
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="#projects">See my projects</a>
+          <a class="btn" href="https://www.linkedin.com/in/harshith-anilkumar-4a25b0190" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/aharshith3" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+      <figure class="whatif" aria-labelledby="whatif-title">
+        <figcaption id="whatif-title">
+          <strong>What-If: gross margin</strong>
+          <span>A model I built at Techtonica. Drag to apply the planned scenario.</span>
+        </figcaption>
+        <div class="whatif__readout">
+          <output id="margin" for="scenario">41.6%</output>
+          <span id="delta" class="whatif__delta">+0.0 pts vs. actual</span>
+        </div>
+        <div class="whatif__track" aria-hidden="true">
+          <div class="whatif__fill" id="fill"></div>
+          <div class="whatif__mark" style="left:41.6%"><span>Actual 41.6%</span></div>
+          <div class="whatif__mark whatif__mark--target" style="left:69.2%"><span>Scenario 69.2%</span></div>
+        </div>
+        <label class="whatif__control" for="scenario">
+          <span>Scenario applied</span>
+          <input type="range" id="scenario" min="0" max="100" value="0" step="1">
+          <span id="pct">0%</span>
+        </label>
+        <div class="whatif__steps" role="group" aria-label="Jump to a scenario">
+          <button type="button" data-v="0">Actual</button>
+          <button type="button" data-v="50">Halfway</button>
+          <button type="button" data-v="100">Full plan</button>
+          <button type="button" id="play" class="whatif__play">Play again</button>
+        </div>
+        <dl class="whatif__facts">
+          <div><dt>Budget variance found</dt><dd class="neg">−$47.7M</dd></div>
+          <div><dt>Residential over plan</dt><dd class="pos">+$16.9M</dd></div>
+          <div><dt>CAPEX tracked</dt><dd>$3.78M</dd></div>
+        </dl>
+      </figure>
+    </section>
+
+    <section class="block" id="work" aria-labelledby="work-h">
+      <h2 id="work-h">Experience</h2>
+      <ol class="timeline">
+        <li>
+          <time>08/2024 – 08/2025</time>
+          <div>
+            <h3>Power BI Data Analyst, Techtonica</h3>
+            <p class="where">Mumbai, India · a Zest company</p>
+            <ul>
+              <li>Integrated Acterys Modeller and SQL Server data into Power BI, making FP&amp;A reporting more accurate and KPIs easier to follow for international clients.</li>
+              <li>Built 5+ finance, marketing and HR dashboards with Acterys write-back visuals for interactive planning.</li>
+              <li>Delivered Actual vs. Budget vs. Forecast analysis across P&amp;L, Balance Sheet, Cash Flow and CAPEX.</li>
+              <li>Built a CAPEX module tracking $3.78M in assets that flagged $79.31K in cost reductions.</li>
+              <li>Created proof-of-concept dashboards for sales teams, answered HubSpot client tickets, and regression-tested Acterys visuals and the Excel Online add-in.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <time>03/2024 – 07/2024</time>
+          <div>
+            <h3>Power BI &amp; Data Engineer Intern, Techtonica</h3>
+            <p class="where">Mumbai, India</p>
+            <ul>
+              <li>Prepared data, tested reports and fixed issues for the Acclime Finance project.</li>
+              <li>Logged defects and checked features against business requirements before client delivery.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <time>Internship</time>
+          <div>
+            <h3>Power BI Developer Intern, Psyliq</h3>
+            <p class="where">Remote</p>
+            <ul>
+              <li>Built an HR data analysis report in Power BI and received a letter of recommendation for the work.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+
+      <h3 class="sub">Education</h3>
+      <ol class="timeline timeline--compact">
+        <li><time>03/2026 – now</time><div><h3>M.Eng. Business Intelligence &amp; Data Analytics</h3><p class="where">Hochschule Emden/Leer, Germany</p></div></li>
+        <li><time>01/2019 – 01/2023</time><div><h3>B.Sc. Computer Science in Information Systems</h3><p class="where">ISMA University of Applied Sciences, Riga, Latvia</p></div></li>
+      </ol>
+    </section>
+
+    <section class="block" id="projects" aria-labelledby="projects-h">
+      <h2 id="projects-h">Projects</h2>
+      <div class="filters" role="group" aria-label="Filter projects by tool">
+        <button type="button" class="chip" data-f="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-f="powerbi" aria-pressed="false">Power BI</button>
+        <button type="button" class="chip" data-f="python" aria-pressed="false">Python</button>
+        <button type="button" class="chip" data-f="excel" aria-pressed="false">Excel</button>
+        <button type="button" class="chip" data-f="fabric" aria-pressed="false">Fabric</button>
+        <p class="filters__count" id="proj-count" aria-live="polite">Showing 5 projects</p>
+      </div>
+      <div class="projects">
+        <article class="project" data-tags="python">
+          <p class="project__figure">R² <span data-to="0.83" data-dec="2">0.83</span></p>
+          <div>
+            <h3>Flight delay prediction and anomaly detection</h3>
+            <p>Analysed 300K+ flight records in Python. ARIMA failed on constant booking dates, so I engineered lag and rolling-window features instead; a Decision Tree Regressor reached R² 0.83 against 0.34 for Linear Regression and −0.03 for ARIMA.</p>
+            <p class="tools">Python, Pandas, scikit-learn · Hochschule Emden/Leer group project, 2026</p>
+          </div>
+        </article>
+        <article class="project" data-tags="powerbi">
+          <p class="project__figure"><span data-to="88.55" data-dec="2">88.55</span>%</p>
+          <div>
+            <h3>Telecom churn, call centre and D&amp;I dashboards</h3>
+            <p>Showed that month-to-month contracts drive 88.55% of churn for a telecom client, putting €2.86M of revenue at risk.</p>
+            <p class="tools">Power BI · PwC Switzerland virtual case, 2023</p>
+          </div>
+        </article>
+        <article class="project" data-tags="powerbi">
+          <p class="project__figure"><span data-to="94.2" data-dec="1">94.2</span>%</p>
+          <div>
+            <h3>Retail revenue and RFM dashboard</h3>
+            <p>Presented to the CEO and CMO: RFM analysis found a 17% revenue gap and showed that 65.6% repeat customers bring in 94.2% of revenue.</p>
+            <p class="tools">Power BI · TATA virtual internship, 2023</p>
+          </div>
+        </article>
+        <article class="project" data-tags="excel powerbi">
+          <p class="project__figure">$<span data-to="21.95" data-dec="2">21.95</span>M</p>
+          <div>
+            <h3>Customer targeting for Sprocket Central</h3>
+            <p>Recommended 1,000 high-value new customers to target using revenue, profit and RFM analysis; one product line drove 71% of $21.95M revenue.</p>
+            <p class="tools">Excel, Power BI · KPMG Australia virtual internship, 2023</p>
+          </div>
+        </article>
+        <article class="project" data-tags="powerbi fabric">
+          <p class="project__figure"><span data-to="360" data-dec="0">360</span>°</p>
+          <div>
+            <h3>Business Insights 360</h3>
+            <p>End-to-end finance, sales, marketing and supply-chain dashboard for a consumer goods company, then migrated to Microsoft Fabric.</p>
+            <p class="tools">Power BI, DAX, Microsoft Fabric · Codebasics, 2025</p>
+          </div>
+        </article>
+      </div>
+      <p class="more"><a href="https://github.com/aharshith3/Work-Samples" target="_blank" rel="noopener">More work samples on GitHub</a></p>
+    </section>
+
+    <section class="block" id="skills" aria-labelledby="skills-h">
+      <h2 id="skills-h">Skills</h2>
+      <div class="skills">
+        <div><h3>BI &amp; reporting</h3><p>Power BI, DAX, Power Query, Microsoft Fabric, Acterys, Excel, PowerPoint, SharePoint</p></div>
+        <div><h3>Data &amp; code</h3><p>SQL, SQL Server, Python, Pandas, NumPy, scikit-learn, ETL, API integration, Git</p></div>
+        <div><h3>Analysis</h3><p>Data modelling, KPI reporting, FP&amp;A, variance analysis, data validation, BI testing</p></div>
+        <div><h3>Working with people</h3><p>Stakeholder management, client communication, cross-functional teams</p></div>
+        <div><h3>Languages</h3><p>English, Kannada, Hindi, German (A2)</p></div>
+      </div>
+    </section>
+
+    <section class="block" id="certificates" aria-labelledby="cert-h">
+      <h2 id="cert-h">Certificates</h2>
+      <div class="filters" role="group" aria-label="Filter certificates">
+        <button type="button" class="chip" data-c="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-c="bi" aria-pressed="false">Power BI &amp; analytics</button>
+        <button type="button" class="chip" data-c="code" aria-pressed="false">SQL &amp; web</button>
+        <button type="button" class="chip" data-c="letter" aria-pressed="false">Recommendation letters</button>
+      </div>
+      <ul class="certs" id="cert-list"></ul>
+    </section>
+
+    <section class="block contact" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Let’s talk about your data</h2>
+      <p>I’m open to working student and full-time roles in BI and data analytics in Germany.</p>
+      <div class="hero__actions">
+        <a class="btn btn--solid" href="mailto:aharshith2309@gmail.com">Email me</a>
+        <button class="btn" type="button" id="copy-email">Copy email address</button>
+        <a class="btn" href="https://www.linkedin.com/in/harshith-anilkumar-4a25b0190" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p class="contact__addr">aharshith2309@gmail.com <span id="copy-status" aria-live="polite"></span></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>© <span id="year">2026</span> Harshith Anilkumar. Deployed with GitHub Actions to GitHub Pages.</p>
+  </footer>
+
+  <dialog id="viewer" aria-label="Certificate">
+    <button class="viewer__close" type="button" aria-label="Close">×</button>
+    <img id="viewer-img" alt="">
+    <div class="viewer__bar">
+      <button type="button" class="btn" id="v-prev">Previous</button>
+      <p id="viewer-cap"></p>
+      <button type="button" class="btn" id="v-next">Next</button>
+    </div>
+  </dialog>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
