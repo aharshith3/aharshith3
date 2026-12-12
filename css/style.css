@@ -237,9 +237,7 @@ dialog p { margin: .8rem .2rem 0; color: var(--muted); }
   .timeline > li, .project { grid-template-columns: 1fr; gap: .5rem; }
   .whatif__facts { grid-template-columns: 1fr 1fr; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .cert img, .btn { transition: none; }
-}
+
 
 /* ---------- interactive additions ---------- */
 .nav__progress {
@@ -323,7 +321,9 @@ dialog[open]::backdrop { animation: fade .22s ease-out; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  /* Keep gentle fades, remove movement and scaling */
+  *, *::before, *::after { animation: none !important; }
+  .js .hero__text > *, .js .whatif, .js .reveal, .is-leaving { transform: none !important; }
 }
 
 /* ---------- entrance & reveal (one orchestrated load + quiet scroll reveals) ---------- */
@@ -332,9 +332,10 @@ dialog[open]::backdrop { animation: fade .22s ease-out; }
   opacity: 1; transform: none;
   transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);
 }
-.js.loaded .hero__text > :nth-child(2) { transition-delay: .12s; }
-.js.loaded .hero__text > :nth-child(3) { transition-delay: .24s; }
-.js.loaded .whatif { transition-delay: .36s; }
+.js.loaded .hero__text > :nth-child(2) { transition-delay: .1s; }
+.js.loaded .hero__text > :nth-child(3) { transition-delay: .2s; }
+.js.loaded .hero__text > :nth-child(4) { transition-delay: .3s; }
+.js.loaded .whatif { transition-delay: .4s; }
 
 .js .reveal { opacity: 0; transform: translateY(14px); }
 .js .reveal.in { opacity: 1; transform: none; transition: opacity .6s ease-out, transform .6s ease-out; }
@@ -347,7 +348,15 @@ dialog[open]::backdrop { animation: fade .22s ease-out; }
 }
 .timeline > li.in::after { transform: scaleX(1); }
 
-@media (prefers-reduced-motion: reduce) {
-  .js .hero__text > *, .js .whatif, .js .reveal { opacity: 1 !important; transform: none !important; }
-  .timeline > li::after { transform: scaleX(1); }
+
+
+/* portrait */
+.hero__id { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.8rem; }
+.hero__photo {
+  width: 84px; height: 84px; border-radius: 50%;
+  object-fit: cover; flex: none;
+  box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--amber);
 }
+.hero__id p { margin: 0; display: grid; line-height: 1.35; }
+.hero__id strong { font-family: var(--display); font-size: 1.15rem; }
+.hero__id span { color: var(--muted); font-size: .95rem; }

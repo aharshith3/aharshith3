@@ -1,6 +1,8 @@
 {
   const root = document.documentElement;
+  // Reduced-motion users still get the animations, just shorter and without movement
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const speed = reduced ? 0.5 : 1;
   const ease = t => 1 - Math.pow(1 - t, 3);
 
   /* ---------- Hero entrance (plays once) ---------- */
@@ -36,10 +38,9 @@
   function animateTo(target, ms = 1400) {
     cancelAnimationFrame(anim);
     const from = Number(slider.value);
-    if (reduced) { slider.value = target; render(); return; }
-    const start = performance.now();
+        const start = performance.now();
     const tick = now => {
-      const t = Math.min(1, (now - start) / ms);
+      const t = Math.min(1, (now - start) / (ms * speed));
       slider.value = Math.round(from + (target - from) * ease(t));
       render();
       if (t < 1) anim = requestAnimationFrame(tick);
@@ -54,7 +55,7 @@
   });
   render();
   // Let the model run itself once the panel has arrived
-  setTimeout(() => { if (Number(slider.value) === 0) animateTo(100, 1800); }, reduced ? 0 : 1100);
+  setTimeout(() => { if (Number(slider.value) === 0) animateTo(100, 1800); }, reduced ? 500 : 1300);
 
   /* ---------- Nav: scroll progress, active section, mobile menu ---------- */
   const progress = document.getElementById('progress');
@@ -89,8 +90,7 @@
 
   const countUp = el => {
     const to = parseFloat(el.dataset.to), dec = Number(el.dataset.dec || 0);
-    if (reduced) { el.textContent = to.toFixed(dec); return; }
-    const start = performance.now(), ms = 1200;
+    const start = performance.now(), ms = 1200 * speed;
     const tick = now => {
       const t = Math.min(1, (now - start) / ms);
       el.textContent = (to * ease(t)).toFixed(dec);
@@ -124,7 +124,7 @@
         });
         requestAnimationFrame(() => items().forEach(el => el.classList.remove('is-leaving')));
         if (onDone) onDone(shown);
-      }, reduced ? 0 : 180);
+      }, 180);
     }));
   }
 
